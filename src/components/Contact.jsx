@@ -19,7 +19,8 @@ import {
 import BrandIcon from './BrandIcon.jsx'
 import SectionHeading from './SectionHeading.jsx'
 import Reveal from './Reveal.jsx'
-import { profile, socials } from '../data.js'
+import { socials } from '../data.js'
+import { profile } from '../data/profile.js'
 
 export default function Contact({ onCopyEmail }) {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })

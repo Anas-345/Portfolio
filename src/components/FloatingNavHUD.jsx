@@ -1,18 +1,13 @@
 import { useEffect, useState } from 'react'
 import {
   Code2,
-  Compass,
   FolderGit2,
   GraduationCap,
   Home,
   Mail,
-  Orbit,
-  Radio,
-  Sparkles,
   User,
-  Zap,
 } from 'lucide-react'
-import { profile } from '../data.js'
+import { profile } from '../data/profile'
 
 const navItems = [
   { id: 'home', label: 'Home', icon: Home, code: '01' },

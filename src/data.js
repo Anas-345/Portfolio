@@ -1,29 +1,3 @@
-export const profile = {
-  name: 'Anas Munir',
-  initials: 'AM',
-  title: 'Full-Stack Developer & CS Student',
-  roles: [
-    'Full-Stack Developer',
-    'React & Next.js Architect',
-    'Node.js & Express Specialist',
-    'CS Student @ 3rd Semester',
-    'Clean Architecture Enthusiast',
-  ],
-  status: '3rd Semester · Computer Science Major',
-  availability: 'Available for Summer Internships & Freelance Work',
-  location: 'Pakistan · Open to Remote Worldwide',
-  tagline:
-    'Engineering high-performance web systems end-to-end — fusing modern React interfaces with robust Node.js microservices and resilient SQL/NoSQL architectures.',
-  bio: "I'm a 3rd-semester Computer Science undergraduate passionate about building scalable, production-grade web systems. I bridge the gap between aesthetic, ultra-fluid interfaces and solid algorithmic backends with real-time architectures.",
-  work: 'Crafting end-to-end full-stack architectures using React, Next.js, and Tailwind on the client, coupled with Node.js, Express, PostgreSQL, and MongoDB on the server. I focus on performance, type safety, API design, and intuitive UX.',
-  passion:
-    "Beyond writing code, I actively explore system design, distributed systems, open-source tooling, and algorithmic problem solving. I thrive on solving complex engineering puzzles that turn into elegant products.",
-  email: 'anas.munir@example.com',
-  phone: '+92 300 0000000',
-  github: 'https://github.com/anasmunir',
-  linkedin: 'https://www.linkedin.com/in/anasmunir',
-  twitter: 'https://x.com/anasmunir',
-}
 
 export const socials = [
   { name: 'GitHub', handle: '@anasmunir', href: 'https://github.com/anasmunir', icon: 'Github' },

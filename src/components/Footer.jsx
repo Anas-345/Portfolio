@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowUp, Compass, Cpu, Heart, Mail, Orbit, Radio, Rocket, ShieldCheck, Sparkles, Terminal } from 'lucide-react'
 import Socials from './Socials.jsx'
-import { profile } from '../data.js'
+import { profile } from '../data/profile.js'
 
 const sectionLinks = [
   { label: 'Origin [01]', href: '#home' },
