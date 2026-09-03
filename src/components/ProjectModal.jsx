@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { CheckSquare, ExternalLink, MessageSquare, ShoppingBag, Terminal, X, CheckCircle2, Cpu, ShieldCheck } from 'lucide-react'
-import BrandIcon from './BrandIcon.jsx'
+import BrandIcon from './common/BrandIcon.jsx'
 
 const iconMap = { CheckSquare, MessageSquare, ShoppingBag, Terminal }
 

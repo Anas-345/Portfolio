@@ -1,23 +1,4 @@
 
-export const socials = [
-  { name: 'GitHub', handle: '@anasmunir', href: 'https://github.com/anasmunir', icon: 'Github' },
-  {
-    name: 'LinkedIn',
-    handle: 'in/anasmunir',
-    href: 'https://www.linkedin.com/in/anasmunir',
-    icon: 'Linkedin',
-  },
-  { name: 'X (Twitter)', handle: '@anasmunir', href: 'https://x.com/anasmunir', icon: 'X' },
-  { name: 'Email', handle: 'anas.munir@example.com', href: 'mailto:anas.munir@example.com', icon: 'Mail' },
-]
-
-export const stats = [
-  { value: '3rd', label: 'Semester CS Major', sub: 'Strong CS Core' },
-  { value: '15+', label: 'Tech Stack Skills', sub: 'Full-Stack Ecosystem' },
-  { value: '10+', label: 'Projects Engineered', sub: 'End-to-End Apps' },
-  { value: '99.9%', label: 'Uptime Mindset', sub: 'Reliable Codebases' },
-]
-
 export const aboutBento = [
   {
     id: 'bio',

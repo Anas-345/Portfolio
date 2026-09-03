@@ -16,10 +16,10 @@ import {
   Wifi,
   Zap,
 } from 'lucide-react'
-import BrandIcon from './BrandIcon.jsx'
-import SectionHeading from './SectionHeading.jsx'
-import Reveal from './Reveal.jsx'
-import { socials } from '../data.js'
+import BrandIcon from './common/BrandIcon.jsx'
+import SectionHeading from './common/SectionHeading.jsx'
+import Reveal from './common/Reveal.jsx'
+import { socials } from '../data/socials.js'
 import { profile } from '../data/profile.js'
 
 export default function Contact({ onCopyEmail }) {

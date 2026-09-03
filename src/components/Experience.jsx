@@ -1,6 +1,6 @@
 import { Briefcase, Calendar, CheckCircle2, Compass, GraduationCap, MapPin, Orbit, Sparkles } from 'lucide-react'
-import SectionHeading from './SectionHeading.jsx'
-import Reveal from './Reveal.jsx'
+import SectionHeading from './common/SectionHeading.jsx'
+import Reveal from './common/Reveal.jsx'
 import { experienceRoadmap } from '../data.js'
 
 export default function Experience() {

@@ -1,6 +1,6 @@
 import { Terminal } from "lucide-react";
 import Reveal from "../common/Reveal";
-import TiltCard from "../TiltCard";
+import TiltCard from "../common/TiltCard";
 
 export default function HeroTerminal() {
   return (

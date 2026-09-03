@@ -10,9 +10,9 @@ import {
   ShoppingBag,
   Terminal,
 } from 'lucide-react'
-import BrandIcon from './BrandIcon.jsx'
-import SectionHeading from './SectionHeading.jsx'
-import Reveal from './Reveal.jsx'
+import BrandIcon from './common/BrandIcon.jsx'
+import SectionHeading from './common/SectionHeading.jsx'
+import Reveal from './common/Reveal.jsx'
 import ProjectModal from './ProjectModal.jsx'
 import ThreeProjectHologram from './ThreeProjectHologram.jsx'
 import { projects } from '../data.js'

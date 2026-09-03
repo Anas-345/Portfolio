@@ -3,7 +3,6 @@ import CustomCursor from "./components/CustomCursor.jsx";
 import ThreeBackground from "./components/ThreeBackground.jsx";
 import BackgroundFX from "./components/BackgroundFX.jsx";
 import FloatingNavHUD from "./components/FloatingNavHUD.jsx";
-import About from "./components/About.jsx";
 import TechStack from "./components/TechStack.jsx";
 import Experience from "./components/Experience.jsx";
 import Projects from "./components/Projects.jsx";
@@ -12,6 +11,7 @@ import Footer from "./components/Footer.jsx";
 import BackToTop from "./components/BackToTop.jsx";
 import Toast from "./components/Toast.jsx";
 import Hero from "./pages/Hero.jsx";
+import About from "./pages/About.jsx";
 
 export default function App() {
   const [toast, setToast] = useState({ visible: false, message: "" });

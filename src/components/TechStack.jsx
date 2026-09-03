@@ -20,8 +20,8 @@ import {
   Wind,
   Zap,
 } from 'lucide-react'
-import SectionHeading from './SectionHeading.jsx'
-import Reveal from './Reveal.jsx'
+import SectionHeading from './common/SectionHeading.jsx'
+import Reveal from './common/Reveal.jsx'
 import ThreeTechSphere from './ThreeTechSphere.jsx'
 import { techCategories, projects } from '../data.js'
 

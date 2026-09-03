@@ -1,6 +1,6 @@
 import { Mail } from "lucide-react";
 import BrandIcon from "./BrandIcon.jsx";
-import { socials } from "../../data.js";
+import { socials } from "../../data/socials.js";
 
 export default function Socials({ className = "" }) {
   return (
