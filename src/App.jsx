@@ -2,7 +2,7 @@ import { useState } from "react";
 import CustomCursor from "./components/CustomCursor.jsx";
 import ThreeBackground from "./components/ThreeBackground.jsx";
 import BackgroundFX from "./components/BackgroundFX.jsx";
-import FloatingNavHUD from "./components/FloatingNavHUD.jsx";
+import FloatingNavHUD from "./components/Navbar/FloatingNavHUD.jsx";
 import Toast from "./components/Toast.jsx";
 import Hero from "./pages/Hero.jsx";
 import About from "./pages/About.jsx";
