@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
-import { CheckSquare, ExternalLink, MessageSquare, ShoppingBag, Terminal, X, CheckCircle2, Cpu, ShieldCheck } from 'lucide-react'
-import BrandIcon from './common/BrandIcon.jsx'
+import { CheckSquare, ExternalLink, MessageSquare, ShoppingBag, Terminal, X, CheckCircle2, Cpu } from 'lucide-react'
+import BrandIcon from '../common/BrandIcon.jsx'
 
 const iconMap = { CheckSquare, MessageSquare, ShoppingBag, Terminal }
 
@@ -28,16 +28,13 @@ export default function ProjectModal({ project, onClose }) {
       role="dialog"
       aria-modal="true"
     >
-      {/* Backdrop */}
       <div
         onClick={onClose}
         className="fixed inset-0 bg-[#02050f]/85 backdrop-blur-xl transition-opacity"
       />
 
-      {/* Modal Card */}
       <div className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-cyan-400/30 bg-[#060e20]/95 p-6 sm:p-8 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.95),0_0_40px_rgba(6,182,212,0.25)] backdrop-blur-3xl animate-float-slow">
         
-        {/* Close Button */}
         <button
           onClick={onClose}
           aria-label="Close project blueprint"
@@ -46,9 +43,8 @@ export default function ProjectModal({ project, onClose }) {
           <X className="size-5" />
         </button>
 
-        {/* Modal Header */}
         <div className="flex items-center gap-4">
-          <div className="flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 text-cyan-300 border border-cyan-400/30 shadow-[0_0_20px_rgba(6,182,212,0.3)]">
+          <div className="flex size-14 items-center justify-center rounded-2xl bg-linear-to-br from-cyan-500/20 to-indigo-500/20 text-cyan-300 border border-cyan-400/30 shadow-[0_0_20px_rgba(6,182,212,0.3)]">
             <Icon className="size-7" />
           </div>
           <div>
@@ -61,7 +57,6 @@ export default function ProjectModal({ project, onClose }) {
           </div>
         </div>
 
-        {/* Tagline & Long Description */}
         <p className="mt-4 font-mono text-xs font-semibold text-cyan-200">
           {project.tagline}
         </p>
@@ -69,7 +64,6 @@ export default function ProjectModal({ project, onClose }) {
           {project.longDescription || project.description}
         </p>
 
-        {/* Key Architectural Highlights */}
         {project.highlights && (
           <div className="mt-6">
             <h4 className="font-mono text-xs uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
@@ -87,7 +81,6 @@ export default function ProjectModal({ project, onClose }) {
           </div>
         )}
 
-        {/* Tech Stack Chips */}
         <div className="mt-6">
           <h4 className="font-mono text-xs uppercase tracking-wider text-slate-400">
             Deployed Architecture Stack
@@ -104,13 +97,12 @@ export default function ProjectModal({ project, onClose }) {
           </div>
         </div>
 
-        {/* Action Buttons */}
         <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-white/8 pt-6">
           <a
             href={project.demo}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-600 px-7 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[0_0_25px_rgba(6,182,212,0.4)] transition-all hover:scale-105 hover:shadow-[0_0_35px_rgba(6,182,212,0.7)]"
+            className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-cyan-500 to-indigo-600 px-7 py-3 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-[0_0_25px_rgba(6,182,212,0.4)] transition-all hover:scale-105 hover:shadow-[0_0_35px_rgba(6,182,212,0.7)]"
           >
             <ExternalLink className="size-4" />
             Launch Live Deployment
