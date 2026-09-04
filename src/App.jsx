@@ -3,8 +3,6 @@ import CustomCursor from "./components/CustomCursor.jsx";
 import ThreeBackground from "./components/ThreeBackground.jsx";
 import BackgroundFX from "./components/BackgroundFX.jsx";
 import FloatingNavHUD from "./components/FloatingNavHUD.jsx";
-import Footer from "./components/Footer.jsx";
-import BackToTop from "./components/BackToTop.jsx";
 import Toast from "./components/Toast.jsx";
 import Hero from "./pages/Hero.jsx";
 import About from "./pages/About.jsx";
@@ -12,6 +10,8 @@ import TechStack from "./pages/TechStack.jsx";
 import Experience from "./pages/Experience.jsx";
 import Projects from "./pages/Projects.jsx";
 import Contact from './pages/Contact.jsx'
+import Footer from "./components/Footer/Footer.jsx";
+import BackToTop from './components/BackToTop.jsx'
 
 export default function App() {
   const [toast, setToast] = useState({ visible: false, message: "" });
@@ -44,7 +44,6 @@ export default function App() {
         onClose={() => setToast({ visible: false, message: "" })}
       />
 
-      {/* Main Content Sections */}
       <main className="relative z-10">
         <Hero onCopyEmail={showToast} />
         <About />
@@ -54,7 +53,6 @@ export default function App() {
         <Contact onCopyEmail={showToast} />
       </main>
 
-      {/* Footer & Quick Navigation */}
       <Footer />
       <BackToTop />
     </div>
