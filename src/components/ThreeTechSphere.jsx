@@ -5,7 +5,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 import { Orbit, Sparkles, RefreshCw } from 'lucide-react'
-import { techCategories } from '../data.js'
+import { techCategories } from '../data/techCategories'
 
 // Flat list of all technologies with metadata
 const ALL_TECHS = techCategories.flatMap((cat) =>

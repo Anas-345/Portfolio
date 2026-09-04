@@ -20,7 +20,7 @@ export default function About() {
 
         <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {stats.map((stat, index) => (
-            <AboutCard stat={stat} index={index} />
+            <AboutCard key={index} stat={stat} index={index} />
           ))}
         </div>
       </div>

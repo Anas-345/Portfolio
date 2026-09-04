@@ -15,7 +15,7 @@ import SectionHeading from './common/SectionHeading.jsx'
 import Reveal from './common/Reveal.jsx'
 import ProjectModal from './ProjectModal.jsx'
 import ThreeProjectHologram from './ThreeProjectHologram.jsx'
-import { projects } from '../data.js'
+import { projects } from '../data/projects.js'
 
 const iconMap = { CheckSquare, MessageSquare, ShoppingBag, Terminal }
 

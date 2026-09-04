@@ -3,7 +3,7 @@ import TiltCard from "../common/TiltCard";
 
 export default function AboutCard({ stat, index }) {
   return (
-    <Reveal key={stat.label} delay={index * 80} direction="scale">
+    <Reveal delay={index * 80} direction="scale">
       <TiltCard
         maxTilt={8}
         spotlightColor="rgba(99, 102, 241, 0.25)"
