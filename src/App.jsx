@@ -3,25 +3,25 @@ import CustomCursor from "./components/CustomCursor.jsx";
 import ThreeBackground from "./components/ThreeBackground.jsx";
 import BackgroundFX from "./components/BackgroundFX.jsx";
 import FloatingNavHUD from "./components/Navbar/FloatingNavHUD.jsx";
-import Toast from "./components/Toast.jsx";
+import Toast from "./components/common/Toast.jsx";
 import Hero from "./pages/Hero.jsx";
 import About from "./pages/About.jsx";
 import TechStack from "./pages/TechStack.jsx";
 import Experience from "./pages/Experience.jsx";
 import Projects from "./pages/Projects.jsx";
-import Contact from './pages/Contact.jsx'
+import Contact from "./pages/Contact.jsx";
 import Footer from "./components/Footer/Footer.jsx";
-import BackToTop from './components/BackToTop.jsx'
+import BackToTop from "./components/BackToTop.jsx";
 
 export default function App() {
   const [toast, setToast] = useState({ visible: false, message: "" });
 
-  const showToast = (message) => {
+  function showToast(message) {
     setToast({ visible: true, message });
     setTimeout(() => {
       setToast({ visible: false, message: "" });
     }, 3200);
-  };
+  }
 
   return (
     <div className="relative min-h-screen bg-night selection:bg-cyan-500/30 selection:text-white">
@@ -34,10 +34,8 @@ export default function App() {
       {/* Dynamic Aurora & Grid Ambient Background */}
       <BackgroundFX />
 
-      {/* Futuristic Floating Section Navigation Island */}
       <FloatingNavHUD />
 
-      {/* Toast Notification Provider */}
       <Toast
         visible={toast.visible}
         message={toast.message}
