@@ -25,13 +25,10 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-night selection:bg-cyan-500/30 selection:text-white">
-      {/* Zero-Lag Ultra-Responsive Hardware-Accelerated Custom Cursor */}
       <CustomCursor />
 
-      {/* 3D Three.js Galaxy & Constellation Universe Canvas */}
       <ThreeBackground />
 
-      {/* Dynamic Aurora & Grid Ambient Background */}
       <BackgroundFX />
 
       <FloatingNavHUD />
