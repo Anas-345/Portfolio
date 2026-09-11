@@ -30,13 +30,13 @@ export default function HeroHeade() {
       </Reveal>
 
       <Reveal delay={200}>
-        <p className="mt-6 flex h-10 items-center justify-center gap-2 text-xl font-bold sm:text-3xl text-slate-100">
+        <p className="mt-6 flex min-h-10 flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 sm:gap-2 text-base sm:text-2xl md:text-3xl font-bold text-slate-100 px-2">
           <span className="text-slate-400 font-medium">I build as a</span>
           <span className="text-gradient-cyan border-b-2 border-cyan-400/60 pb-0.5">
             {typed}
           </span>
           <span
-            className="inline-block h-7 w-1 animate-pulse bg-cyan-400 shadow-[0_0_8px_#22d3ee]"
+            className="inline-block h-6 sm:h-7 w-1 animate-pulse bg-cyan-400 shadow-[0_0_8px_#22d3ee]"
             aria-hidden="true"
           />
         </p>

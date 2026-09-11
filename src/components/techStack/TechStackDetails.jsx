@@ -52,7 +52,7 @@ export default function TechStackDetails({ selectedTech }) {
   return (
     <div className="lg:col-span-5">
       <Reveal delay={180} direction="up">
-        <div className="rounded-3xl border border-white/10 bg-[#070e20]/90 p-7 shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_30px_rgba(6,182,212,0.12)] backdrop-blur-2xl transition-all">
+        <div className="rounded-3xl border border-white/10 bg-[#070e20]/90 p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_30px_rgba(6,182,212,0.12)] backdrop-blur-2xl transition-all">
           <div className="flex items-start justify-between gap-4 border-b border-white/8 pb-5">
             <div className="flex items-center gap-4">
               <div className="flex size-14 items-center justify-center rounded-2xl bg-linear-to-br from-cyan-500/20 to-indigo-500/20 text-cyan-300 border border-cyan-400/30 shadow-[0_0_20px_rgba(6,182,212,0.3)]">

@@ -17,7 +17,7 @@ export default function NavItems({ navItems, activeSection }) {
             key={item.id}
             onClick={() => scrollTo(item.id)}
             aria-label={`Jump to ${item.label}`}
-            className={`group/node relative flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition-all duration-300 ${
+            className={`group/node relative flex items-center justify-center gap-1.5 rounded-full p-2 sm:px-3 sm:py-2 text-xs font-semibold transition-all duration-300 ${
               isActive
                 ? "bg-linear-to-r from-cyan-500/25 via-sky-500/20 to-indigo-500/25 text-white border border-cyan-400/60 shadow-[0_0_20px_rgba(6,182,212,0.35)] scale-105"
                 : "text-slate-400 hover:bg-white/6 hover:text-slate-100 hover:border-white/10"
@@ -32,7 +32,7 @@ export default function NavItems({ navItems, activeSection }) {
             />
 
             <span
-              className={`hidden sm:inline-block font-mono tracking-tight transition-all duration-300 ${
+              className={`hidden md:inline-block font-mono tracking-tight transition-all duration-300 ${
                 isActive ? "font-bold text-white" : "text-slate-400"
               }`}
             >

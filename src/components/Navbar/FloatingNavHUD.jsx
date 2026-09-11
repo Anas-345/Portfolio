@@ -53,6 +53,13 @@ export default function FloatingNavHUD() {
   }, []);
 
 
+  function handleScrollTo(id) {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
   return (
     <>
       <div className="fixed top-0 left-0 z-50 h-[2.5px] w-full bg-night/80 backdrop-blur-md">
@@ -64,14 +71,14 @@ export default function FloatingNavHUD() {
 
       <nav
         aria-label="Cosmic Orbital Navigation Dock"
-        className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 transform transition-all duration-500"
+        className="fixed bottom-4 sm:bottom-6 left-1/2 z-50 -translate-x-1/2 transform transition-all duration-500 max-w-[calc(100vw-1rem)] sm:max-w-max"
       >
-        <div className="relative flex items-center gap-1.5 sm:gap-2 rounded-full border border-cyan-400/25 bg-[#050b18]/90 p-1.5 sm:p-2 shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_30px_rgba(6,182,212,0.2)] backdrop-blur-3xl transition-all duration-300 hover:border-cyan-400/50 hover:shadow-[0_25px_60px_rgba(0,0,0,0.95),0_0_40px_rgba(6,182,212,0.35)]">
+        <div className="relative flex items-center gap-1 sm:gap-2 rounded-full border border-cyan-400/25 bg-[#050b18]/95 p-1 sm:p-2 shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_30px_rgba(6,182,212,0.2)] backdrop-blur-3xl transition-all duration-300 hover:border-cyan-400/50">
           <div className="pointer-events-none absolute -inset-0.5 -z-10 rounded-full bg-linear-to-r from-cyan-500/20 via-indigo-500/15 to-purple-500/20 blur-md opacity-70" />
 
           <button
-            onClick={() => scrollTo("home")}
-            className="group/avatar relative flex size-9.5 shrink-0 items-center justify-center rounded-full bg-linear-to-tr from-cyan-500 via-sky-500 to-indigo-600 font-display text-xs font-extrabold text-white shadow-[0_0_15px_rgba(6,182,212,0.5)] transition-all duration-300 hover:scale-110 hover:shadow-[0_0_25px_rgba(6,182,212,0.8)]"
+            onClick={() => handleScrollTo("home")}
+            className="group/avatar relative flex size-8 sm:size-9.5 shrink-0 items-center justify-center rounded-full bg-linear-to-tr from-cyan-500 via-sky-500 to-indigo-600 font-display text-[10px] sm:text-xs font-extrabold text-white shadow-[0_0_15px_rgba(6,182,212,0.5)] transition-all duration-300 hover:scale-110 hover:shadow-[0_0_25px_rgba(6,182,212,0.8)]"
             title={`${profile.name} // Warp to Origin`}
             aria-label="Warp to Home"
           >
@@ -85,18 +92,18 @@ export default function FloatingNavHUD() {
           </button>
 
           <div
-            className="h-5 w-px bg-cyan-400/20 shadow-[0_0_6px_rgba(6,182,212,0.4)]"
+            className="h-4 sm:h-5 w-px bg-cyan-400/20 shadow-[0_0_6px_rgba(6,182,212,0.4)]"
             aria-hidden="true"
           />
 
           <NavItems navItems={navItems} activeSection={activeSection}/>
 
           <div
-            className="hidden sm:block h-5 w-px bg-cyan-400/20"
+            className="hidden md:block h-5 w-px bg-cyan-400/20"
             aria-hidden="true"
           />
 
-          <div className="hidden sm:flex items-center gap-2 pr-2 pl-1">
+          <div className="hidden md:flex items-center gap-2 pr-2 pl-1">
             <span className="relative flex size-2.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
               <span className="relative inline-flex size-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" />

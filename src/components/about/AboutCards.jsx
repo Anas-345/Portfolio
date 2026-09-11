@@ -1,7 +1,25 @@
 import { Sparkles, Terminal } from "lucide-react";
+import { lazy, Suspense } from "react";
 import Reveal from "../common/Reveal";
 import TiltCard from "../common/TiltCard";
-import ThreeOriginCore from "../ThreeOriginCore";
+
+const ThreeOriginCore = lazy(() => import("../ThreeOriginCore"));
+
+function CoreFallback() {
+  return (
+    <div className="relative flex aspect-video sm:aspect-4/3 w-full max-w-85 items-center justify-center mx-auto rounded-2xl bg-cyan-950/20 border border-cyan-400/20 p-6 backdrop-blur-md">
+      <div className="flex flex-col items-center justify-center gap-3">
+        <div className="relative flex size-12 items-center justify-center rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-400/30">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400/30" />
+          <Sparkles className="size-6 text-cyan-400 animate-spin" style={{ animationDuration: '6s' }} />
+        </div>
+        <span className="font-mono text-xs font-semibold text-cyan-200">
+          Initializing Neural Core...
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export default function AboutCards() {
   return (
@@ -49,7 +67,9 @@ export default function AboutCards() {
             </div>
 
             <div className="sm:col-span-5 flex items-center justify-center">
-              <ThreeOriginCore />
+              <Suspense fallback={<CoreFallback />}>
+                <ThreeOriginCore />
+              </Suspense>
             </div>
           </div>
         </TiltCard>

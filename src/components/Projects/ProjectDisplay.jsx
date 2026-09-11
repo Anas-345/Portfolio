@@ -100,7 +100,7 @@ export default function ProjectDisplay({
                   Complete Blueprint & Metrics
                 </button>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={currentProject.source}
                     target="_blank"
@@ -118,6 +118,48 @@ export default function ProjectDisplay({
                   >
                     <ExternalLink className="size-4" />
                     Launch Application
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="hidden lg:flex lg:col-span-5 flex-col items-center justify-center">
+              <div className="w-full rounded-2xl border border-cyan-400/30 bg-[#081228]/90 p-6 shadow-[0_15px_40px_rgba(0,0,0,0.6),0_0_25px_rgba(6,182,212,0.15)] backdrop-blur-xl transition-all hover:border-cyan-400/50">
+                <div className="flex items-center justify-between border-b border-white/8 pb-4">
+                  <div className="flex items-center gap-2">
+                    <span className="size-3 rounded-full bg-rose-500/80 inline-block" />
+                    <span className="size-3 rounded-full bg-amber-500/80 inline-block" />
+                    <span className="size-3 rounded-full bg-emerald-500/80 inline-block" />
+                  </div>
+                  <span className="font-mono text-[10px] text-cyan-300">LIVE_APP_FRAME</span>
+                </div>
+
+                <div className="mt-5 flex flex-col items-center text-center p-4 rounded-xl border border-white/5 bg-[#050b18]/80">
+                  <div className="flex size-14 items-center justify-center rounded-2xl bg-linear-to-br from-cyan-500/20 to-indigo-500/20 text-cyan-300 border border-cyan-400/30 shadow-[0_0_20px_rgba(6,182,212,0.3)] mb-3">
+                    {currentProject.icon ? <currentProject.icon className="size-7" /> : <Cpu className="size-7" />}
+                  </div>
+                  <h4 className="font-display text-lg font-bold text-white">{currentProject.title}</h4>
+                  <p className="mt-1 font-mono text-xs text-cyan-400">{currentProject.category} // {currentProject.id}</p>
+
+                  <div className="mt-4 grid grid-cols-2 gap-2 w-full text-left font-mono text-[11px]">
+                    <div className="rounded-lg border border-white/6 bg-white/5 p-2 text-slate-300">
+                      <span className="text-slate-500 block text-[9px] uppercase">Responsiveness</span>
+                      <span className="text-emerald-400 font-semibold">100% Mobile Ready</span>
+                    </div>
+                    <div className="rounded-lg border border-white/6 bg-white/5 p-2 text-slate-300">
+                      <span className="text-slate-500 block text-[9px] uppercase">Deployment</span>
+                      <span className="text-cyan-300 font-semibold">Vercel Live</span>
+                    </div>
+                  </div>
+
+                  <a
+                    href={currentProject.demo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-cyan-500 to-indigo-600 px-4 py-2.5 text-xs font-mono font-bold uppercase text-white shadow-[0_0_15px_rgba(6,182,212,0.4)] transition-all hover:scale-[1.02] hover:shadow-[0_0_25px_rgba(6,182,212,0.7)]"
+                  >
+                    <ExternalLink className="size-4" />
+                    Open Live App
                   </a>
                 </div>
               </div>

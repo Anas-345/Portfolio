@@ -48,11 +48,13 @@ export default function Projects() {
           selectedCategory={selectedCategory}
         />
 
-        <ProjectSwitcher
-          setSelectedIndex={setSelectedIndex}
-          filteredProjects={filteredProjects}
-          currentProject={currentProject}
-        />
+        <div className="hidden md:block">
+          <ProjectSwitcher
+            setSelectedIndex={setSelectedIndex}
+            filteredProjects={filteredProjects}
+            currentProject={currentProject}
+          />
+        </div>
 
         {currentProject && (
           <ProjectDisplay

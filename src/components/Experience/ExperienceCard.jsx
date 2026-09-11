@@ -14,7 +14,7 @@ export default function ExperienceCard({ index, item }) {
   return (
     <Reveal delay={index * 120}>
       <div className="relative group">
-        <div className="absolute -left-7.75 sm:-left-10.75 top-1.5 flex size-8 sm:size-9 items-center justify-center rounded-full border border-cyan-400/60 bg-[#050b18] text-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.6)] transition-all duration-300 group-hover:scale-115 group-hover:bg-cyan-500 group-hover:text-white group-hover:shadow-[0_0_25px_rgba(6,182,212,0.9)]">
+        <div className="absolute -left-8 sm:-left-10 top-1.5 flex size-8 sm:size-9 -translate-x-1/2 items-center justify-center rounded-full border border-cyan-400/60 bg-[#050b18] text-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.6)] transition-all duration-300 group-hover:scale-115 group-hover:bg-cyan-500 group-hover:text-white group-hover:shadow-[0_0_25px_rgba(6,182,212,0.9)]">
           <Icon className="size-4 sm:size-4.5" />
         </div>
 

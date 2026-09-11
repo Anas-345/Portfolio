@@ -45,8 +45,16 @@ export default function ThreeTechSphere({
     const width = container.clientWidth || 700;
     const height = container.clientHeight || 450;
 
+    function getResponsiveZ() {
+      const w = window.innerWidth;
+      if (w < 440) return 10.2;
+      if (w < 640) return 9.0;
+      if (w < 1024) return 8.0;
+      return 7.2;
+    }
+
     const camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 1000);
-    camera.position.z = 7.2;
+    camera.position.z = getResponsiveZ();
 
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
@@ -67,9 +75,9 @@ export default function ThreeTechSphere({
 
       const bloomPass = new UnrealBloomPass(
         new THREE.Vector2(width, height),
-        1.15,
-        0.55,
-        0.18,
+        0.45,
+        0.4,
+        0.65,
       );
       composer.addPass(bloomPass);
 
@@ -144,28 +152,34 @@ export default function ThreeTechSphere({
 
     function createTextSprite(text, colorHex, isHighlighted = false) {
       const canvas = document.createElement("canvas");
-      canvas.width = 256;
-      canvas.height = 64;
+      canvas.width = 320;
+      canvas.height = 80;
       const ctx = canvas.getContext("2d");
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = isHighlighted
-        ? "rgba(6, 182, 212, 0.4)"
-        : "rgba(8, 16, 36, 0.85)";
+        ? "rgba(8, 24, 48, 0.95)"
+        : "rgba(6, 12, 28, 0.92)";
       ctx.strokeStyle = isHighlighted ? "#22d3ee" : colorHex;
-      ctx.lineWidth = isHighlighted ? 3 : 1.5;
+      ctx.lineWidth = isHighlighted ? 3 : 2;
 
-      const r = 16;
+      const r = 20;
       ctx.beginPath();
-      ctx.roundRect(10, 8, 236, 48, r);
+      ctx.roundRect(10, 10, 300, 60, r);
       ctx.fill();
       ctx.stroke();
 
-      ctx.font = 'bold 22px "Plus Jakarta Sans", sans-serif';
-      ctx.fillStyle = isHighlighted ? "#ffffff" : "#e2e8f0";
+      ctx.font = 'bold 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = "#ffffff";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(text, 128, 32);
+      
+      ctx.shadowColor = "rgba(0, 0, 0, 0.8)";
+      ctx.shadowBlur = 4;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 1;
+
+      ctx.fillText(text, 160, 40);
 
       const texture = new THREE.CanvasTexture(canvas);
       texture.colorSpace = THREE.SRGBColorSpace;
@@ -173,12 +187,12 @@ export default function ThreeTechSphere({
       const spriteMat = new THREE.SpriteMaterial({
         map: texture,
         transparent: true,
-        opacity: isHighlighted ? 1.0 : 0.85,
+        opacity: isHighlighted ? 1.0 : 0.92,
         depthTest: false,
-        toneMapped: false,
+        toneMapped: true,
       });
       const sprite = new THREE.Sprite(spriteMat);
-      sprite.scale.set(1.4, 0.35, 1);
+      sprite.scale.set(1.5, 0.375, 1);
       return sprite;
     }
 
@@ -286,7 +300,7 @@ export default function ThreeTechSphere({
     }
 
     const dom = renderer.domElement;
-    dom.style.touchAction = "none";
+    dom.style.touchAction = "pan-y";
     dom.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerup", onPointerUp);
@@ -296,6 +310,7 @@ export default function ThreeTechSphere({
       if (!container) return;
       const w = container.clientWidth;
       const h = container.clientHeight;
+      camera.position.z = getResponsiveZ();
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -420,23 +435,23 @@ export default function ThreeTechSphere({
 
   return (
     <div className="relative w-full overflow-hidden rounded-3xl border border-cyan-400/30 bg-[#060c1c]/90 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_45px_rgba(6,182,212,0.2)] backdrop-blur-2xl">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/8 bg-[#0a1428]/80 px-6 py-4 backdrop-blur-md">
-        <div className="flex items-center gap-3">
-          <div className="flex size-9 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 shadow-[0_0_15px_rgba(6,182,212,0.3)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 bg-[#0a1428]/80 px-4 py-3 sm:px-6 sm:py-4 backdrop-blur-md">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex size-8 sm:size-9 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 shadow-[0_0_15px_rgba(6,182,212,0.3)]">
             <Orbit
-              className="size-5 animate-spin"
+              className="size-4 sm:size-5 animate-spin"
               style={{ animationDuration: "12s" }}
             />
           </div>
           <div>
-            <h3 className="font-display text-base font-bold text-white flex items-center gap-2">
+            <h3 className="font-display text-sm sm:text-base font-bold text-white flex flex-wrap items-center gap-1.5 sm:gap-2">
               3D Holographic Tech Cosmos
-              <span className="rounded-full bg-cyan-400/15 border border-cyan-400/30 px-2 py-0.5 font-mono text-[10px] text-cyan-300">
+              <span className="hidden sm:inline-block rounded-full bg-cyan-400/15 border border-cyan-400/30 px-2 py-0.5 font-mono text-[10px] text-cyan-300">
                 Bloom Shader FX
               </span>
             </h3>
-            <p className="text-xs text-slate-400">
-              Drag to spin in 3D • Click any node to open architecture telemetry
+            <p className="text-[11px] sm:text-xs text-slate-400">
+              Drag to spin in 3D • Tap any node to inspect telemetry
             </p>
           </div>
         </div>
@@ -444,7 +459,7 @@ export default function ThreeTechSphere({
         <div className="flex items-center gap-2">
           <button
             onClick={() => setIsRotating((prev) => !prev)}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
+            className={`flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold transition-all ${
               isRotating
                 ? "border border-cyan-400/50 bg-cyan-500/20 text-cyan-200 shadow-[0_0_12px_rgba(6,182,212,0.3)]"
                 : "border border-white/10 bg-white/5 text-slate-400 hover:text-white"
@@ -458,7 +473,7 @@ export default function ThreeTechSphere({
 
       <div
         ref={containerRef}
-        className="relative h-95 sm:h-115 w-full cursor-grab active:cursor-grabbing select-none"
+        className="relative h-72 sm:h-95 md:h-115 w-full cursor-grab active:cursor-grabbing select-none"
         title="Drag in 3D to explore the technology cosmos"
       >
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.15)_0%,transparent_70%)]" />

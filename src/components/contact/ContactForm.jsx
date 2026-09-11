@@ -48,7 +48,7 @@ export default function ContactForm({ setForm, setSent, form }) {
             label: "Your email",
           },
         ].map((i) => (
-          <div>
+          <div key={i.name}>
             <label
               htmlFor={i.name}
               className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-300"

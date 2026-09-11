@@ -33,7 +33,7 @@ export default function ProjectModal({ project, onClose }) {
         className="fixed inset-0 bg-[#02050f]/85 backdrop-blur-xl transition-opacity"
       />
 
-      <div className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-cyan-400/30 bg-[#060e20]/95 p-6 sm:p-8 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.95),0_0_40px_rgba(6,182,212,0.25)] backdrop-blur-3xl animate-float-slow">
+      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-cyan-400/30 bg-[#060e20]/95 p-6 sm:p-8 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.95),0_0_40px_rgba(6,182,212,0.25)] backdrop-blur-3xl">
         
         <button
           onClick={onClose}

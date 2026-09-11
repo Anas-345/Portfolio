@@ -41,9 +41,9 @@ export default function ThreeOriginCore() {
 
       const bloomPass = new UnrealBloomPass(
         new THREE.Vector2(width, height),
-        1.1,
+        0.5,
+        0.4,
         0.6,
-        0.18,
       );
       composer.addPass(bloomPass);
 
@@ -175,7 +175,7 @@ export default function ThreeOriginCore() {
     }
 
     const dom = renderer.domElement;
-    dom.style.touchAction = "none";
+    dom.style.touchAction = "pan-y";
     dom.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerup", onPointerUp);
