@@ -1,7 +1,4 @@
-import { CheckSquare, MessageSquare, ShoppingBag, Terminal } from "lucide-react";
 import Reveal from "../common/Reveal";
-
-const iconMap = { CheckSquare, MessageSquare, ShoppingBag, Terminal };
 
 export default function ProjectSwitcher({
   setSelectedIndex,
@@ -12,7 +9,7 @@ export default function ProjectSwitcher({
     <Reveal delay={120}>
       <div className="mt-10 flex items-center justify-center gap-2 overflow-x-auto pb-2">
         {filteredProjects.map((p, idx) => {
-          const PIcon = iconMap[p.icon] || CheckSquare;
+          const PIcon = p.icon;
           const isActive = p.id === currentProject?.id;
 
           return (

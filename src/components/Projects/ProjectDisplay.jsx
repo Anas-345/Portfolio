@@ -1,6 +1,5 @@
 import { ArrowLeft, ArrowRight, Cpu, ExternalLink, Eye } from "lucide-react";
 import Reveal from "../common/Reveal";
-import ThreeProjectHologram from "../ThreeProjectHologram";
 import BrandIcon from "../common/BrandIcon";
 
 export default function ProjectDisplay({
@@ -50,11 +49,6 @@ export default function ProjectDisplay({
           </div>
 
           <div className="grid lg:grid-cols-12 items-center p-6 sm:p-10 gap-8">
-            <div className="lg:col-span-5 flex flex-col items-center justify-center">
-              <div className="relative w-full rounded-2xl border border-white/8 bg-[#040814]/70 p-4 shadow-inner">
-                <ThreeProjectHologram project={currentProject} />
-              </div>
-            </div>
 
             <div className="lg:col-span-7 flex flex-col justify-between">
               <div>
@@ -76,7 +70,7 @@ export default function ProjectDisplay({
                     Key Architectural Highlights
                   </h4>
                   <ul className="space-y-1.5 text-xs text-slate-300">
-                    {currentProject.features?.slice(0, 3).map((feat, i) => (
+                    {currentProject.highlights?.slice(0, 3).map((feat, i) => (
                       <li key={i} className="flex items-start gap-2">
                         <span className="text-cyan-400 font-bold">›</span>
                         <span>{feat}</span>
