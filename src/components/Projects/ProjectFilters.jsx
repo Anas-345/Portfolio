@@ -9,7 +9,7 @@ export default function ProjectFilters({
 }) {
   return (
     <Reveal delay={80}>
-      <div className="mt-8 sm:mt-10 flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto no-scrollbar pb-2 sm:pb-0 px-2 sm:px-0">
+      <div className="mt-8 sm:mt-10 flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto overflow-y-hidden no-scrollbar pb-2 sm:pb-0 px-2 sm:px-0">
         {categories.map((category) => (
           <button
             key={category}
