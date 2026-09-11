@@ -1,6 +1,5 @@
 import { useState } from "react";
 import CustomCursor from "./components/CustomCursor.jsx";
-import ThreeBackground from "./components/ThreeBackground.jsx";
 import BackgroundFX from "./components/BackgroundFX.jsx";
 import FloatingNavHUD from "./components/Navbar/FloatingNavHUD.jsx";
 import Toast from "./components/common/Toast.jsx";
@@ -12,6 +11,7 @@ import Projects from "./pages/Projects.jsx";
 import Contact from "./pages/Contact.jsx";
 import Footer from "./components/Footer/Footer.jsx";
 import BackToTop from "./components/BackToTop.jsx";
+import BackgroundManager from "./components/BackgorundManager.jsx";
 
 export default function App() {
   const [toast, setToast] = useState({ visible: false, message: "" });
@@ -27,8 +27,7 @@ export default function App() {
     <div className="relative min-h-screen bg-night selection:bg-cyan-500/30 selection:text-white">
       <CustomCursor />
 
-      <ThreeBackground />
-
+      <BackgroundManager />
       <BackgroundFX />
 
       <FloatingNavHUD />

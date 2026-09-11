@@ -6,7 +6,6 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 import { Sparkles, RefreshCw } from 'lucide-react'
 
-// Geometry and color mapping by project type/id
 const PROJECT_3D_CONFIG = {
   1: {
     type: 'torusKnot',

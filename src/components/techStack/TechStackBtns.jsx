@@ -13,7 +13,7 @@ export default function TechStackBtns({ activeCategory, setActiveCategory }) {
               : "border border-white/10 bg-[#081024]/80 text-slate-400 hover:border-white/20 hover:text-white"
           }`}
         >
-          All Dimensions (15 Techs)
+          All Dimensions (10+ Techs)
         </button>
 
         {techCategories.map((cat) => (
