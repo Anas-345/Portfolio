@@ -20,8 +20,8 @@ export const projects = [
         demo: 'https://e-commerce-ten-wheat-40.vercel.app/',
         source: 'https://github.com/Anas-345/E-Commerce-client',
         icon: ShoppingCart,
-        accent: 'from-cyan-500/40 via-sky-500/30 to-blue-600/40',
-        badgeColor: 'border-cyan-400/40 text-cyan-300 bg-cyan-500/10',
+        accent: 'from-rose-600/40 via-rose-500/30 to-amber-600/40',
+        badgeColor: 'border-rose-400/40 text-rose-300 bg-rose-500/10',
     },
     {
         id: 'landing-site',
@@ -42,7 +42,7 @@ export const projects = [
         demo: 'https://construction-landing-site-e8gq.vercel.app/',
         source: 'https://github.com/Anas-345/Construction-Landing-Site',
         icon: Building2,
-        accent: 'from-amber-500/40 via-orange-500/30 to-yellow-600/40',
+        accent: 'from-amber-600/40 via-rose-600/30 to-amber-500/40',
         badgeColor: 'border-amber-400/40 text-amber-300 bg-amber-500/10',
     },
-]
+]

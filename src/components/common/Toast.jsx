@@ -6,17 +6,17 @@ export default function Toast({ message, visible, onClose }) {
   return (
     <div
       role="alert"
-      className="fixed top-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-cyan-400/40 bg-[#091024]/90 px-5 py-3.5 text-sm text-white shadow-[0_15px_30px_-5px_rgba(0,0,0,0.8),0_0_20px_rgba(6,182,212,0.3)] backdrop-blur-xl animate-float-slow"
+      className="fixed top-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-rose-400/50 bg-[#1a070e]/95 px-5 py-3.5 text-sm text-white shadow-[0_15px_35px_-5px_rgba(0,0,0,0.9),0_0_25px_rgba(225,29,72,0.4)] backdrop-blur-xl animate-float-slow"
     >
-      <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-cyan-500/20 text-cyan-300">
-        <CheckCircle2 className="size-4" />
+      <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-rose-500/20 text-rose-300">
+        <CheckCircle2 className="size-4 text-amber-400" />
       </div>
-      <p className="font-medium text-slate-200">{message}</p>
+      <p className="font-medium text-rose-100">{message}</p>
       {onClose && (
         <button
           onClick={onClose}
           aria-label="Dismiss toast"
-          className="ml-2 text-slate-400 hover:text-white transition"
+          className="ml-2 text-rose-300/60 hover:text-white transition"
         >
           <X className="size-4" />
         </button>
@@ -24,3 +24,4 @@ export default function Toast({ message, visible, onClose }) {
     </div>
   )
 }
+

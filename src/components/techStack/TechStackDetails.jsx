@@ -52,14 +52,14 @@ export default function TechStackDetails({ selectedTech }) {
   return (
     <div className="lg:col-span-5">
       <Reveal delay={180} direction="up">
-        <div className="rounded-3xl border border-white/10 bg-[#070e20]/90 p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_30px_rgba(6,182,212,0.12)] backdrop-blur-2xl transition-all">
-          <div className="flex items-start justify-between gap-4 border-b border-white/8 pb-5">
+        <div className="rounded-3xl border border-rose-500/30 bg-[#16070c]/90 p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_35px_rgba(225,29,72,0.25)] backdrop-blur-2xl transition-all">
+          <div className="flex items-start justify-between gap-4 border-b border-rose-500/20 pb-5">
             <div className="flex items-center gap-4">
-              <div className="flex size-14 items-center justify-center rounded-2xl bg-linear-to-br from-cyan-500/20 to-indigo-500/20 text-cyan-300 border border-cyan-400/30 shadow-[0_0_20px_rgba(6,182,212,0.3)]">
+              <div className="flex size-14 items-center justify-center rounded-2xl bg-linear-to-br from-rose-600/30 to-amber-600/25 text-rose-300 border border-rose-400/40 shadow-[0_0_25px_rgba(225,29,72,0.4)]">
                 <Icon className="size-7" />
               </div>
               <div>
-                <span className="font-mono text-xs text-cyan-400 uppercase tracking-wider">
+                <span className="font-mono text-xs text-rose-400 uppercase tracking-wider">
                   {selectedTech?.categoryLabel || "Full-Stack"}
                 </span>
                 <h3 className="font-display text-2xl font-bold text-white">
@@ -71,8 +71,8 @@ export default function TechStackDetails({ selectedTech }) {
             <span
               className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider border ${
                 selectedTech?.level === "Advanced"
-                  ? "border-cyan-400/40 bg-cyan-500/15 text-cyan-300 shadow-[0_0_10px_rgba(6,182,212,0.3)]"
-                  : "border-indigo-400/40 bg-indigo-500/15 text-indigo-300"
+                  ? "border-rose-400/50 bg-rose-500/20 text-rose-200 shadow-[0_0_15px_rgba(225,29,72,0.35)]"
+                  : "border-amber-400/50 bg-amber-500/20 text-amber-200 shadow-[0_0_15px_rgba(245,158,11,0.3)]"
               }`}
             >
               {selectedTech?.level}
@@ -80,17 +80,17 @@ export default function TechStackDetails({ selectedTech }) {
           </div>
 
           <div className="mt-5">
-            <h4 className="font-mono text-xs uppercase tracking-wider text-slate-400">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-rose-200/60">
               Architectural Focus
             </h4>
-            <p className="mt-2 text-sm leading-relaxed text-slate-200">
+            <p className="mt-2 text-sm leading-relaxed text-rose-100">
               {selectedTech?.desc}
             </p>
           </div>
 
-          <div className="mt-6 border-t border-white/8 pt-5">
-            <h4 className="font-mono text-xs uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-              <FolderGit2 className="size-3.5 text-cyan-400" />
+          <div className="mt-6 border-t border-rose-500/20 pt-5">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-rose-200/60 flex items-center gap-1.5">
+              <FolderGit2 className="size-3.5 text-rose-400" />
               Production Applications Built With This:
             </h4>
 
@@ -99,14 +99,14 @@ export default function TechStackDetails({ selectedTech }) {
                 {relatedProjects.map((p) => (
                   <div
                     key={p.title}
-                    className="flex items-center justify-between rounded-xl border border-white/6 bg-[#0b1428] px-3.5 py-2.5 text-xs text-slate-300 transition-all hover:border-cyan-400/40 hover:bg-[#0f1d38]"
+                    className="flex items-center justify-between rounded-xl border border-rose-500/20 bg-[#1e0a12] px-3.5 py-2.5 text-xs text-rose-100 transition-all hover:border-rose-400/50 hover:bg-[#280c18]"
                   >
                     <span className="font-medium text-white">{p.title}</span>
                     <a
                       href={p.demo}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-1 text-cyan-300 hover:text-white"
+                      className="flex items-center gap-1 text-rose-300 hover:text-white"
                     >
                       <span>Live</span>
                       <ExternalLink className="size-3" />
@@ -115,14 +115,14 @@ export default function TechStackDetails({ selectedTech }) {
                 ))}
               </div>
             ) : (
-              <p className="mt-2 text-xs text-slate-400 italic">
+              <p className="mt-2 text-xs text-rose-200/50 italic">
                 Integrated across core full-stack templates & systems.
               </p>
             )}
           </div>
 
-          <div className="mt-6 flex items-center gap-2 rounded-2xl bg-cyan-950/30 border border-cyan-400/20 p-3.5 text-xs text-cyan-200">
-            <Sparkles className="size-4 shrink-0 text-cyan-400" />
+          <div className="mt-6 flex items-center gap-2 rounded-2xl bg-rose-950/40 border border-rose-500/30 p-3.5 text-xs text-rose-200 shadow-[0_0_20px_rgba(225,29,72,0.2)]">
+            <Sparkles className="size-4 shrink-0 text-amber-400" />
             <span>
               Click any other glowing node on the 3D sphere to inspect
               architecture telemetry.
@@ -133,3 +133,4 @@ export default function TechStackDetails({ selectedTech }) {
     </div>
   );
 }
+

@@ -34,7 +34,7 @@ export default function Contact({ onCopyEmail }) {
           <ContactInfo onCopyEmail={onCopyEmail} />
 
           <Reveal className="lg:col-span-7" delay={180}>
-            <div className="h-full rounded-3xl border border-white/10 bg-[#060e20]/90 p-7 sm:p-9 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_30px_rgba(6,182,212,0.1)] backdrop-blur-2xl">
+            <div className="h-full rounded-3xl border border-rose-500/30 bg-[#16070c]/90 p-7 sm:p-9 shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_35px_rgba(225,29,72,0.25)] backdrop-blur-2xl">
               {sent ? (
                 <ContactMessageSent form={form} resetForm={resetForm} />
               ) : (
@@ -42,6 +42,7 @@ export default function Contact({ onCopyEmail }) {
               )}
             </div>
           </Reveal>
+
         </div>
       </div>
     </section>

@@ -6,12 +6,10 @@ import Toast from "./components/common/Toast.jsx";
 import Hero from "./pages/Hero.jsx";
 import About from "./pages/About.jsx";
 import TechStack from "./pages/TechStack.jsx";
-import Experience from "./pages/Experience.jsx";
 import Projects from "./pages/Projects.jsx";
 import Contact from "./pages/Contact.jsx";
 import Footer from "./components/Footer/Footer.jsx";
 import BackToTop from "./components/BackToTop.jsx";
-import BackgroundManager from "./components/BackgorundManager.jsx";
 
 export default function App() {
   const [toast, setToast] = useState({ visible: false, message: "" });
@@ -24,10 +22,10 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-screen bg-night selection:bg-cyan-500/30 selection:text-white">
+    <div className="relative min-h-screen bg-night selection:bg-rose-500/30 selection:text-white">
+
       <CustomCursor />
 
-      <BackgroundManager />
       <BackgroundFX />
 
       <FloatingNavHUD />
@@ -42,7 +40,6 @@ export default function App() {
         <Hero onCopyEmail={showToast} />
         <About />
         <TechStack />
-        <Experience />
         <Projects />
         <Contact onCopyEmail={showToast} />
       </main>

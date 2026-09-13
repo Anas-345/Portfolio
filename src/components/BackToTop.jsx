@@ -17,9 +17,10 @@ export default function BackToTop() {
     <a
       href="#home"
       aria-label="Back to top"
-      className="fixed bottom-6 right-6 z-40 hidden sm:flex size-11 items-center justify-center rounded-full border border-cyan-400/40 bg-[#0a1020]/90 text-cyan-300 shadow-[0_0_20px_rgba(6,182,212,0.3)] backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-cyan-500 hover:text-white hover:shadow-[0_0_25px_rgba(6,182,212,0.6)]"
+      className="fixed bottom-6 right-6 z-40 hidden sm:flex size-11 items-center justify-center rounded-full border border-rose-400/40 bg-[#19070c]/90 text-rose-200 shadow-[0_0_25px_rgba(225,29,72,0.4)] backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-rose-500 hover:text-white hover:shadow-[0_0_35px_rgba(225,29,72,0.7)]"
     >
-      <ArrowUp className="size-4.5" />
+      <ArrowUp className="size-4.5 text-amber-300" />
     </a>
   )
 }
+

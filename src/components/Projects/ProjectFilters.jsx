@@ -19,8 +19,8 @@ export default function ProjectFilters({
             }}
             className={`shrink-0 rounded-full px-5 py-2 text-xs font-semibold tracking-wide transition-all duration-300 ${
               selectedCategory === category
-                ? "bg-linear-to-r from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/25 border border-cyan-400/50 scale-105"
-                : "border border-white/10 bg-[#081024]/80 text-slate-400 hover:border-white/20 hover:text-white"
+                ? "bg-linear-to-r from-rose-600 via-rose-500 to-amber-600 text-white shadow-[0_0_25px_rgba(225,29,72,0.5)] border border-rose-400/60 scale-105"
+                : "border border-rose-500/20 bg-[#16070c]/80 text-rose-200/70 hover:border-rose-400/40 hover:text-white"
             }`}
           >
             {category}
@@ -30,3 +30,4 @@ export default function ProjectFilters({
     </Reveal>
   );
 }
+

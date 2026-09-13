@@ -16,11 +16,11 @@ const ALL_TECHS = techCategories.flatMap((cat) =>
 );
 
 const CATEGORY_COLORS = {
-  frontend: { hex: 0x06b6d4, css: "#06b6d4", glow: "rgba(6, 182, 212, 0.4)" },
-  backend: { hex: 0x6366f1, css: "#6366f1", glow: "rgba(99, 102, 241, 0.4)" },
-  databases: { hex: 0xa855f7, css: "#a855f7", glow: "rgba(168, 85, 247, 0.4)" },
-  devops: { hex: 0x10b981, css: "#10b981", glow: "rgba(16, 185, 129, 0.4)" },
-  core: { hex: 0xf59e0b, css: "#f59e0b", glow: "rgba(245, 158, 11, 0.4)" },
+  frontend: { hex: 0xe11d48, css: "#e11d48", glow: "rgba(225, 29, 72, 0.45)" },
+  backend: { hex: 0xd97706, css: "#d97706", glow: "rgba(217, 119, 6, 0.45)" },
+  databases: { hex: 0xbe123c, css: "#be123c", glow: "rgba(190, 18, 60, 0.45)" },
+  devops: { hex: 0xf59e0b, css: "#f59e0b", glow: "rgba(245, 158, 11, 0.45)" },
+  core: { hex: 0xfb7185, css: "#fb7185", glow: "rgba(251, 113, 133, 0.45)" },
 };
 
 export default function ThreeTechSphere({
@@ -75,7 +75,7 @@ export default function ThreeTechSphere({
 
       const bloomPass = new UnrealBloomPass(
         new THREE.Vector2(width, height),
-        0.45,
+        0.5,
         0.4,
         0.65,
       );
@@ -96,19 +96,19 @@ export default function ThreeTechSphere({
     const ambLight = new THREE.AmbientLight(0xffffff, 1.0);
     scene.add(ambLight);
 
-    const pLight1 = new THREE.PointLight(0x06b6d4, 4, 10);
+    const pLight1 = new THREE.PointLight(0xe11d48, 4.5, 10);
     pLight1.position.set(5, 5, 5);
     scene.add(pLight1);
 
-    const pLight2 = new THREE.PointLight(0xa855f7, 4, 10);
+    const pLight2 = new THREE.PointLight(0xf59e0b, 4.5, 10);
     pLight2.position.set(-5, -5, 5);
     scene.add(pLight2);
 
     const coreGeo = new THREE.IcosahedronGeometry(1.2, 1);
     const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x051329,
-      emissive: 0x0369a1,
-      emissiveIntensity: 0.8,
+      color: 0x240b12,
+      emissive: 0xbe123c,
+      emissiveIntensity: 0.85,
       roughness: 0.2,
       metalness: 0.9,
       wireframe: false,
@@ -118,10 +118,10 @@ export default function ThreeTechSphere({
 
     const coreWireGeo = new THREE.IcosahedronGeometry(1.25, 1);
     const coreWireMat = new THREE.MeshBasicMaterial({
-      color: 0x22d3ee,
+      color: 0xfb7185,
       wireframe: true,
       transparent: true,
-      opacity: 0.7,
+      opacity: 0.75,
       blending: THREE.AdditiveBlending,
     });
     const coreWireMesh = new THREE.Mesh(coreWireGeo, coreWireMat);
@@ -129,9 +129,9 @@ export default function ThreeTechSphere({
 
     const ringGeo1 = new THREE.TorusGeometry(3.2, 0.015, 16, 100);
     const ringMat1 = new THREE.MeshBasicMaterial({
-      color: 0x06b6d4,
+      color: 0xe11d48,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.6,
       blending: THREE.AdditiveBlending,
     });
     const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
@@ -140,9 +140,9 @@ export default function ThreeTechSphere({
 
     const ringGeo2 = new THREE.TorusGeometry(3.5, 0.012, 16, 100);
     const ringMat2 = new THREE.MeshBasicMaterial({
-      color: 0xa855f7,
+      color: 0xf59e0b,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.5,
       blending: THREE.AdditiveBlending,
     });
     const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
@@ -158,9 +158,9 @@ export default function ThreeTechSphere({
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = isHighlighted
-        ? "rgba(8, 24, 48, 0.95)"
-        : "rgba(6, 12, 28, 0.92)";
-      ctx.strokeStyle = isHighlighted ? "#22d3ee" : colorHex;
+        ? "rgba(42, 14, 22, 0.95)"
+        : "rgba(25, 8, 14, 0.92)";
+      ctx.strokeStyle = isHighlighted ? "#fb7185" : colorHex;
       ctx.lineWidth = isHighlighted ? 3 : 2;
 
       const r = 20;
@@ -174,7 +174,7 @@ export default function ThreeTechSphere({
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       
-      ctx.shadowColor = "rgba(0, 0, 0, 0.8)";
+      ctx.shadowColor = "rgba(0, 0, 0, 0.85)";
       ctx.shadowBlur = 4;
       ctx.shadowOffsetX = 0;
       ctx.shadowOffsetY = 1;
@@ -217,7 +217,7 @@ export default function ThreeTechSphere({
       const nodeMat = new THREE.MeshStandardMaterial({
         color: catColor.hex,
         emissive: catColor.hex,
-        emissiveIntensity: 0.7,
+        emissiveIntensity: 0.75,
         roughness: 0.3,
         metalness: 0.7,
       });
@@ -238,7 +238,7 @@ export default function ThreeTechSphere({
       const lineMat = new THREE.LineBasicMaterial({
         color: catColor.hex,
         transparent: true,
-        opacity: 0.35,
+        opacity: 0.38,
         blending: THREE.AdditiveBlending,
       });
       const lineMesh = new THREE.Line(lineGeo, lineMat);
@@ -375,7 +375,7 @@ export default function ThreeTechSphere({
           item.nodeMesh.material.opacity = 1.0;
           item.sprite.material.opacity = 1.0;
           item.lineMesh.material.opacity = 0.85;
-          item.lineMesh.material.color.setHex(0x22d3ee);
+          item.lineMesh.material.color.setHex(0xfb7185);
         } else {
           item.nodeMesh.scale.set(1.0, 1.0, 1.0);
           item.nodeMesh.material.opacity = 0.9;
@@ -434,23 +434,23 @@ export default function ThreeTechSphere({
   }, [selectedCategory, selectedTech]);
 
   return (
-    <div className="relative w-full overflow-hidden rounded-3xl border border-cyan-400/30 bg-[#060c1c]/90 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_45px_rgba(6,182,212,0.2)] backdrop-blur-2xl">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 bg-[#0a1428]/80 px-4 py-3 sm:px-6 sm:py-4 backdrop-blur-md">
+    <div className="relative w-full overflow-hidden rounded-3xl border border-rose-500/30 bg-[#160a0f]/90 shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_45px_rgba(225,29,72,0.25)] backdrop-blur-2xl">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 bg-[#200d14]/80 px-4 py-3 sm:px-6 sm:py-4 backdrop-blur-md">
         <div className="flex items-center gap-2.5 sm:gap-3">
-          <div className="flex size-8 sm:size-9 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 shadow-[0_0_15px_rgba(6,182,212,0.3)]">
+          <div className="flex size-8 sm:size-9 items-center justify-center rounded-xl bg-rose-500/20 text-rose-300 border border-rose-400/40 shadow-[0_0_15px_rgba(225,29,72,0.35)]">
             <Orbit
-              className="size-4 sm:size-5 animate-spin"
+              className="size-4 sm:size-5 animate-spin text-rose-400"
               style={{ animationDuration: "12s" }}
             />
           </div>
           <div>
             <h3 className="font-display text-sm sm:text-base font-bold text-white flex flex-wrap items-center gap-1.5 sm:gap-2">
-              3D Holographic Tech Cosmos
-              <span className="hidden sm:inline-block rounded-full bg-cyan-400/15 border border-cyan-400/30 px-2 py-0.5 font-mono text-[10px] text-cyan-300">
+              3D Tech Matrix
+              <span className="hidden sm:inline-block rounded-full bg-rose-500/15 border border-rose-400/30 px-2 py-0.5 font-mono text-[10px] text-rose-200">
                 Bloom Shader FX
               </span>
             </h3>
-            <p className="text-[11px] sm:text-xs text-slate-400">
+            <p className="text-[11px] sm:text-xs text-rose-200/70">
               Drag to spin in 3D • Tap any node to inspect telemetry
             </p>
           </div>
@@ -461,11 +461,11 @@ export default function ThreeTechSphere({
             onClick={() => setIsRotating((prev) => !prev)}
             className={`flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold transition-all ${
               isRotating
-                ? "border border-cyan-400/50 bg-cyan-500/20 text-cyan-200 shadow-[0_0_12px_rgba(6,182,212,0.3)]"
+                ? "border border-rose-400/50 bg-rose-500/20 text-rose-200 shadow-[0_0_12px_rgba(225,29,72,0.3)]"
                 : "border border-white/10 bg-white/5 text-slate-400 hover:text-white"
             }`}
           >
-            <Sparkles className="size-3 text-cyan-400" />
+            <Sparkles className="size-3 text-rose-400" />
             <span>{isRotating ? "Auto Orbit ON" : "Orbit Paused"}</span>
           </button>
         </div>
@@ -476,24 +476,25 @@ export default function ThreeTechSphere({
         className="relative h-72 sm:h-95 md:h-115 w-full cursor-grab active:cursor-grabbing select-none"
         title="Drag in 3D to explore the technology cosmos"
       >
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.15)_0%,transparent_70%)]" />
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(225,29,72,0.18)_0%,transparent_70%)]" />
 
         {hoveredNode && (
-          <div className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full border border-cyan-400/50 bg-[#061024]/90 px-4 py-1.5 text-xs font-semibold text-cyan-200 shadow-xl backdrop-blur-md transition-all">
-            <span className="size-2 rounded-full bg-cyan-400 animate-ping" />
+          <div className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full border border-rose-400/50 bg-[#1c080e]/95 px-4 py-1.5 text-xs font-semibold text-rose-200 shadow-xl backdrop-blur-md transition-all">
+            <span className="size-2 rounded-full bg-rose-500 animate-ping" />
             <span>{hoveredNode.name}</span>
-            <span className="text-slate-400">•</span>
-            <span className="text-slate-300 font-mono text-[11px]">
+            <span className="text-rose-300/50">•</span>
+            <span className="text-amber-200 font-mono text-[11px]">
               {hoveredNode.level}
             </span>
           </div>
         )}
 
-        <div className="pointer-events-none absolute bottom-3 left-4 flex items-center gap-1.5 rounded-full border border-white/10 bg-black/40 px-3 py-1 text-[11px] font-mono text-slate-400 backdrop-blur-sm">
-          <RefreshCw className="size-3 text-cyan-400" />
+        <div className="pointer-events-none absolute bottom-3 left-4 flex items-center gap-1.5 rounded-full border border-rose-500/20 bg-black/60 px-3 py-1 text-[11px] font-mono text-rose-200/80 backdrop-blur-sm">
+          <RefreshCw className="size-3 text-amber-400" />
           <span>Click & Drag 3D Sphere</span>
         </div>
       </div>
     </div>
   );
 }
+

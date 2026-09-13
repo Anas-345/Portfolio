@@ -4,7 +4,7 @@ export default function TiltCard({
   children,
   className = "",
   maxTilt = 12,
-  spotlightColor = "rgba(6, 182, 212, 0.15)",
+  spotlightColor = "rgba(225, 29, 72, 0.25)",
   ...props
 }) {
   const {
@@ -49,3 +49,4 @@ export default function TiltCard({
     </div>
   );
 }
+

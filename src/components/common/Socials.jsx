@@ -12,7 +12,7 @@ export default function Socials({ className = "" }) {
           target={social.href.startsWith("mailto") ? undefined : "_blank"}
           rel="noreferrer"
           aria-label={social.name}
-          className="flex size-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-400 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/50 hover:bg-cyan-500/10 hover:text-cyan-300"
+          className="flex size-11 items-center justify-center rounded-full border border-rose-500/20 bg-rose-500/10 text-rose-200 transition duration-300 hover:-translate-y-1 hover:border-rose-400 hover:bg-rose-500 hover:text-white hover:shadow-[0_0_20px_rgba(225,29,72,0.6)]"
         >
           {social.icon === "Mail" ? (
             <Mail className="size-5" />
@@ -24,3 +24,4 @@ export default function Socials({ className = "" }) {
     </div>
   );
 }
+

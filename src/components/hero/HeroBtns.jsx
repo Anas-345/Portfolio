@@ -25,9 +25,9 @@ export default function HeroBtns({ onCopyEmail }) {
       <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
         <a
           href="#projects"
-          className="group relative inline-flex w-full sm:w-auto items-center justify-center gap-2.5 overflow-hidden rounded-full bg-linear-to-r from-cyan-500 via-sky-500 to-indigo-600 px-6 sm:px-8 py-3.5 text-xs sm:text-sm font-semibold text-white shadow-[0_0_25px_rgba(6,182,212,0.4)] transition-all duration-300 hover:scale-[1.05] hover:shadow-[0_0_40px_rgba(6,182,212,0.7)]"
+          className="group relative inline-flex w-full sm:w-auto items-center justify-center gap-2.5 overflow-hidden rounded-full bg-linear-to-r from-rose-600 via-rose-500 to-amber-600 px-6 sm:px-8 py-3.5 text-xs sm:text-sm font-semibold text-white shadow-[0_0_30px_rgba(225,29,72,0.55)] transition-all duration-300 hover:scale-[1.05] hover:shadow-[0_0_45px_rgba(225,29,72,0.85)]"
         >
-          <span className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/25 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
+          <span className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/30 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
           <FolderGit2 className="size-4.5" />
           Explore Projects
           <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -35,24 +35,24 @@ export default function HeroBtns({ onCopyEmail }) {
 
         <a
           href="#skills"
-          className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/15 bg-[#0b1220]/70 px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-semibold text-slate-200 backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-cyan-400/60 hover:bg-white/10 hover:text-white"
+          className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-rose-500/30 bg-[#1e0a12]/80 px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-semibold text-rose-100 backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-rose-400/70 hover:bg-rose-500/20 hover:text-white hover:shadow-[0_0_25px_rgba(225,29,72,0.4)]"
         >
-          <Sparkles className="size-4 text-cyan-300" />
+          <Sparkles className="size-4 text-amber-400" />
           3D Tech Ecosystem
         </a>
 
         <a
           href="#contact"
-          className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/15 bg-[#0b1220]/70 px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-semibold text-slate-200 backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-cyan-400/60 hover:bg-white/10 hover:text-white"
+          className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-rose-500/30 bg-[#1e0a12]/80 px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-semibold text-rose-100 backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-rose-400/70 hover:bg-rose-500/20 hover:text-white hover:shadow-[0_0_25px_rgba(225,29,72,0.4)]"
         >
-          <Mail className="size-4 text-cyan-300" />
+          <Mail className="size-4 text-rose-400" />
           Get In Touch
         </a>
 
         <button
           onClick={handleCopy}
           aria-label="Copy Email Address"
-          className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3.5 text-xs font-semibold text-slate-300 backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-cyan-400/40 hover:text-cyan-200 hover:bg-white/10"
+          className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-5 py-3.5 text-xs font-semibold text-amber-200 backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-amber-400/50 hover:text-white hover:bg-amber-500/20 hover:shadow-[0_0_20px_rgba(245,158,11,0.35)]"
           title="Copy Email"
         >
           {copied ? (
@@ -62,7 +62,7 @@ export default function HeroBtns({ onCopyEmail }) {
             </>
           ) : (
             <>
-              <Copy className="size-4 text-slate-400" />
+              <Copy className="size-4 text-amber-400" />
               <span>Copy Email</span>
             </>
           )}
@@ -71,3 +71,4 @@ export default function HeroBtns({ onCopyEmail }) {
     </Reveal>
   );
 }
+

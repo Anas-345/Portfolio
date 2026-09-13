@@ -41,7 +41,7 @@ export default function ThreeOriginCore() {
 
       const bloomPass = new UnrealBloomPass(
         new THREE.Vector2(width, height),
-        0.5,
+        0.55,
         0.4,
         0.6,
       );
@@ -59,19 +59,19 @@ export default function ThreeOriginCore() {
     const ambLight = new THREE.AmbientLight(0xffffff, 1.2);
     scene.add(ambLight);
 
-    const pLight1 = new THREE.PointLight(0x06b6d4, 4, 15);
+    const pLight1 = new THREE.PointLight(0xe11d48, 4.5, 15);
     pLight1.position.set(4, 3, 3);
     scene.add(pLight1);
 
-    const pLight2 = new THREE.PointLight(0xa855f7, 4, 15);
+    const pLight2 = new THREE.PointLight(0xf59e0b, 4.5, 15);
     pLight2.position.set(-4, -3, 3);
     scene.add(pLight2);
 
     const coreGeo = new THREE.DodecahedronGeometry(1.2, 0);
     const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x07152b,
-      emissive: 0x0284c7,
-      emissiveIntensity: 0.7,
+      color: 0x1f0a10,
+      emissive: 0xbe123c,
+      emissiveIntensity: 0.8,
       roughness: 0.2,
       metalness: 0.8,
     });
@@ -80,10 +80,10 @@ export default function ThreeOriginCore() {
 
     const wireGeo = new THREE.DodecahedronGeometry(1.24, 0);
     const wireMat = new THREE.MeshBasicMaterial({
-      color: 0x22d3ee,
+      color: 0xfb7185,
       wireframe: true,
       transparent: true,
-      opacity: 0.75,
+      opacity: 0.8,
       blending: THREE.AdditiveBlending,
     });
     const wireMesh = new THREE.Mesh(wireGeo, wireMat);
@@ -103,7 +103,7 @@ export default function ThreeOriginCore() {
 
       const sGeo = new THREE.OctahedronGeometry(0.14, 0);
       const sMat = new THREE.MeshBasicMaterial({
-        color: i % 2 === 0 ? 0x22d3ee : 0xc084fc,
+        color: i % 2 === 0 ? 0xf43f5e : 0xfbbf24,
         wireframe: true,
       });
       const sMesh = new THREE.Mesh(sGeo, sMat);
@@ -116,7 +116,7 @@ export default function ThreeOriginCore() {
         new THREE.Vector3(x, y, z),
       ]);
       const lineMat = new THREE.LineBasicMaterial({
-        color: i % 2 === 0 ? 0x06b6d4 : 0xa855f7,
+        color: i % 2 === 0 ? 0xe11d48 : 0xd97706,
         transparent: true,
         opacity: 0.5,
         blending: THREE.AdditiveBlending,
@@ -132,9 +132,9 @@ export default function ThreeOriginCore() {
         synapseNodes[nextIdx].position,
       ]);
       const lineMat = new THREE.LineBasicMaterial({
-        color: 0x06b6d4,
+        color: 0xe11d48,
         transparent: true,
-        opacity: 0.3,
+        opacity: 0.35,
         blending: THREE.AdditiveBlending,
       });
       const lineMesh = new THREE.Line(lineGeo, lineMat);
@@ -143,9 +143,9 @@ export default function ThreeOriginCore() {
 
     const ringGeo = new THREE.TorusGeometry(2.35, 0.015, 16, 80);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x06b6d4,
+      color: 0xf59e0b,
       transparent: true,
-      opacity: 0.6,
+      opacity: 0.65,
       blending: THREE.AdditiveBlending,
     });
     const ring = new THREE.Mesh(ringGeo, ringMat);
@@ -270,15 +270,16 @@ export default function ThreeOriginCore() {
         title="Drag in 3D to rotate neural core"
       />
 
-      <div className="pointer-events-none absolute top-2 right-2 flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-[#040916]/85 px-2.5 py-1 font-mono text-[10px] text-cyan-200 backdrop-blur-md">
-        <Sparkles className="size-3 text-cyan-400" />
+      <div className="pointer-events-none absolute top-2 right-2 flex items-center gap-1.5 rounded-full border border-rose-400/40 bg-[#16070a]/90 px-2.5 py-1 font-mono text-[10px] text-rose-200 backdrop-blur-md">
+        <Sparkles className="size-3 text-rose-400" />
         <span>3D Neural Core</span>
       </div>
 
-      <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-full border border-white/10 bg-black/40 px-2.5 py-0.5 font-mono text-[10px] text-slate-300 backdrop-blur-sm">
-        <RefreshCw className="size-2.5 text-cyan-400" />
+      <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-full border border-rose-500/20 bg-black/60 px-2.5 py-0.5 font-mono text-[10px] text-amber-200 backdrop-blur-sm">
+        <RefreshCw className="size-2.5 text-amber-400" />
         <span>Drag Neural Core</span>
       </div>
     </div>
   );
 }
+

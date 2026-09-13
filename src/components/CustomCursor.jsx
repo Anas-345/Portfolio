@@ -30,10 +30,10 @@ export default function CustomCursor() {
     function updateRingStyle() {
       if (isHovering) {
         ring.className =
-          "fixed top-0 left-0 pointer-events-none rounded-full border-2 border-cyan-400 bg-cyan-400/15 shadow-[0_0_22px_rgba(6,182,212,0.6)] backdrop-blur-[1px] size-12 -ml-6 -mt-6 will-change-transform";
+          "fixed top-0 left-0 pointer-events-none rounded-full border-2 border-rose-500 bg-rose-500/20 shadow-[0_0_22px_rgba(225,29,72,0.7)] backdrop-blur-[1px] size-12 -ml-6 -mt-6 will-change-transform";
       } else {
         ring.className =
-          "fixed top-0 left-0 pointer-events-none rounded-full border border-cyan-300/40 bg-indigo-500/10 shadow-[0_0_12px_rgba(99,102,241,0.3)] size-8 -ml-4 -mt-4 will-change-transform";
+          "fixed top-0 left-0 pointer-events-none rounded-full border border-rose-400/40 bg-amber-500/10 shadow-[0_0_12px_rgba(217,119,6,0.4)] size-8 -ml-4 -mt-4 will-change-transform";
       }
     }
 
@@ -119,13 +119,14 @@ export default function CustomCursor() {
     >
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 pointer-events-none size-2 -ml-1 -mt-1 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee] will-change-transform"
+        className="fixed top-0 left-0 pointer-events-none size-2 -ml-1 -mt-1 rounded-full bg-rose-500 shadow-[0_0_12px_#f43f5e] will-change-transform"
       />
 
       <div
         ref={ringRef}
-        className="fixed top-0 left-0 pointer-events-none size-8 -ml-4 -mt-4 rounded-full border border-cyan-300/40 bg-indigo-500/10 shadow-[0_0_12px_rgba(99,102,241,0.3)] will-change-transform"
+        className="fixed top-0 left-0 pointer-events-none size-8 -ml-4 -mt-4 rounded-full border border-rose-400/40 bg-amber-500/10 shadow-[0_0_12px_rgba(217,119,6,0.4)] will-change-transform"
       />
     </div>
   );
 }
+
