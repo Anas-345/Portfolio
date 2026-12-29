@@ -3,19 +3,55 @@ import { useState } from "react";
 
 export default function ContactForm({ setForm, setSent, form }) {
   const [transmitting, setTransmitting] = useState(false);
+  const [error, setError] = useState("");
 
   function handleChange(event) {
     const { name, value } = event.target;
+    if (error) setError("");
     setForm((current) => ({ ...current, [name]: value }));
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+    setError("");
+
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY_HERE") {
+      setError(
+        "Web3Forms access key is missing. Add VITE_WEB3FORMS_ACCESS_KEY to .env.local."
+      );
+      return;
+    }
+
     setTransmitting(true);
-    setTimeout(() => {
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: form.name,
+          email: form.email,
+          subject: `[Portfolio] ${form.subject.trim() || "New Contact Message"}`,
+          message: form.message,
+          from_name: "Anas Munir Portfolio",
+        }),
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        setSent(true);
+      } else {
+        setError(data.message || "Failed to send message. Please try again.");
+      }
+    } catch {
+      setError("Network error. Please check your connection and try again.");
+    } finally {
       setTransmitting(false);
-      setSent(true);
-    }, 1200);
+    }
   }
 
   const inputClasses =
@@ -105,6 +141,15 @@ export default function ContactForm({ setForm, setSent, form }) {
           className={`${inputClasses} flex-1 resize-none`}
         />
       </div>
+
+      {error && (
+        <div
+          role="alert"
+          className="rounded-2xl border border-rose-400/40 bg-rose-500/15 px-4 py-3 font-mono text-xs text-rose-200"
+        >
+          {error}
+        </div>
+      )}
 
       <button
         type="submit"

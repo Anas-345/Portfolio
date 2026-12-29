@@ -1,4 +1,4 @@
-import { Building2, ShoppingCart } from "lucide-react";
+import { Building2, GraduationCap, ShoppingCart } from "lucide-react";
 
 export const projects = [
     {
@@ -43,6 +43,28 @@ export const projects = [
         source: 'https://github.com/Anas-345/Construction-Landing-Site',
         icon: Building2,
         accent: 'from-amber-600/40 via-rose-600/30 to-amber-500/40',
+        badgeColor: 'border-amber-400/40 text-amber-300 bg-amber-500/10',
+    },
+    {
+        id: 'school-dashboard',
+        title: 'School Admin Dashboard',
+        category: 'Frontend',
+        tagline: 'Comprehensive School Administration & Analytics Control Panel',
+        description:
+            'A modern, responsive school administration dashboard for managing students, admissions, faculty, classes, timetables, attendance, fees, exams, and system settings.',
+        longDescription:
+            'Built for Greenwood Academy with React 19, Tailwind CSS v4, Framer Motion, and Chart.js. Features global quick search, interactive attendance analytics with CSV exports, a Student Risk Center and admissions pipeline, 6-day class timetables, fee ledgers with printable receipts, exam schedules, live system alerts, and Light/Dark/System theme switching.',
+        tech: ['React', 'Tailwind CSS', 'Vite', 'React Router', 'Chart.js', 'Framer Motion', 'Lucide React'],
+        highlights: [
+            '9 admin modules covering students, admissions, faculty, classes, attendance, fees, and exams',
+            'Interactive Chart.js attendance analytics across weekly and term views with CSV export',
+            'Student Risk Center, admissions pipeline, printable fee receipts, and 6-day timetables',
+            'Global quick search, live alert badges, and Light/Dark/System theme switching',
+        ],
+        demo: 'https://school-dashboard.anasmunir.workers.dev',
+        source: 'https://github.com/Anas-345/School-Dashboard',
+        icon: GraduationCap,
+        accent: 'from-rose-600/40 via-amber-500/30 to-rose-500/40',
         badgeColor: 'border-amber-400/40 text-amber-300 bg-amber-500/10',
     },
 ]
